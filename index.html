@@ -353,8 +353,8 @@
                 </div>
 
                 <div class="tabs-horizontales">
-                    <button class="tab-btn" onclick="seleccionarServicio('hogar')">Servicios Hogar</button>
-                    <button class="tab-btn active" onclick="seleccionarServicio('movil')">Servicios Móviles</button>
+                    <button class="tab-btn" onclick="seleccionarServicio(event, 'hogar')">Servicios Hogar</button>
+                    <button class="tab-btn active" onclick="seleccionarServicio(event, 'movil')">Servicios Móviles</button>
                 </div>
 
                 <!-- FORMULARIO HOGAR -->
@@ -791,13 +791,16 @@
             }
         }
 
-        function seleccionarServicio(servicio) {
-            servicioActual = servicio;
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById('form-' + servicio).classList.add('active');
-            event.target.classList.add('active');
+        function seleccionarServicio(event, servicio) {
+                servicioActual = servicio;
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+                document.getElementById('form-' + servicio).classList.add('active');
+    // Usamos currentTarget para evitar errores si se hace clic en un elemento interno del botón
+            if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
         }
+    }
 
         function toggleEscenario() {
             const esGrabacion = document.getElementById('escenario-grab').checked;
@@ -854,7 +857,7 @@
             let htmlGenerado = "";
 
             if (servicioActual === 'hogar') {
-                const nombre = escapeHTML(document.getElementById(`in-h-nombre`)?.value) || '[NOMBRE CLIENTE]';
+                const nombre = escapeHTML(document.getElementById(`in-h-nombre`)?.value.trim()) || '[NOMBRE CLIENTE]';
                 const rut = escapeHTML(document.getElementById(`in-h-rut`)?.value) || '[RUT]';
                 const correo = escapeHTML(document.getElementById(`in-h-correo`)?.value) || '[CORREO]';
                 const num1 = escapeHTML(document.getElementById(`in-h-num1`)?.value) || '[TELÉFONO]';
